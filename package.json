@@ -1,0 +1,39 @@
+{
+  "name": "luckylotto-qa",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@expo/metro-runtime": "~58.0.17",
+    "expo": "~58.0.26",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-web": "~0.21.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/react": "~19.3.0",
+    "serve": "^14.2.8",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "build:web": "expo export --platform web",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:smoke": "playwright test --grep @smoke",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:report": "playwright show-report",
+    "test:mobile": "maestro test .maestro",
+    "test": "npm run typecheck && npm run test:unit && npm run test:e2e",
+    "ai:testcases": "node scripts/ai-testcases.mjs"
+  },
+  "private": true,
+  "description": "QA portfolio project: a fictional lottery app tested with Vitest, Playwright (web) and Maestro (mobile)"
+}

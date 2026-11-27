@@ -1,0 +1,39 @@
+appId: com.saylikendole.luckylotto
+name: Lotto - an 8th number is refused
+---
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: player@luckylotto.test
+- tapOn:
+    id: "nav-lotto"
+- tapOn:
+    id: "number-1"
+- tapOn:
+    id: "number-2"
+- tapOn:
+    id: "number-3"
+- tapOn:
+    id: "number-4"
+- tapOn:
+    id: "number-5"
+- tapOn:
+    id: "number-6"
+- tapOn:
+    id: "number-7"
+# The 8th tap must be refused: an error appears and number 8 stays unselected.
+- tapOn:
+    id: "number-8"
+- assertVisible:
+    id: "number-8"
+    checked: false
+- assertVisible:
+    id: "lotto-selected-count"
+    text: "Selected: 7 / 7"
+- scrollUntilVisible:
+    element:
+      id: "lotto-error"
+    direction: DOWN
+- assertVisible:
+    id: "lotto-error"
+    text: "You have already picked 7 numbers. Remove one first."

@@ -1,0 +1,15 @@
+appId: com.saylikendole.luckylotto
+name: Login - a player under 18 is blocked
+tags:
+  - smoke
+  - responsible-gaming
+---
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: teen@luckylotto.test
+- assertVisible:
+    id: "login-error"
+    text: "You must be 18 or older to play."
+- assertNotVisible:
+    id: "lobby-screen"

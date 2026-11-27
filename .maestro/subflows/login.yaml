@@ -1,0 +1,22 @@
+# Reusable login steps. Call it with:
+#   - runFlow:
+#       file: ../subflows/login.yaml
+#       env:
+#         EMAIL: player@luckylotto.test
+appId: com.saylikendole.luckylotto
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "login-email"
+    timeout: 20000
+- tapOn:
+    id: "login-email"
+- inputText: ${EMAIL}
+- tapOn:
+    id: "login-password"
+- inputText: ${PASSWORD || 'Lucky123!'}
+- hideKeyboard
+- tapOn:
+    id: "login-submit"

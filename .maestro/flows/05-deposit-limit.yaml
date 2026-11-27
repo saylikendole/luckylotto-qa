@@ -1,0 +1,23 @@
+appId: com.saylikendole.luckylotto
+name: Wallet - a deposit above the weekly limit is refused
+tags:
+  - responsible-gaming
+---
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: player@luckylotto.test
+- tapOn:
+    id: "nav-wallet"
+- tapOn:
+    id: "deposit-amount"
+- inputText: "501"
+- hideKeyboard
+- tapOn:
+    id: "deposit-submit"
+- assertVisible:
+    id: "deposit-error"
+    text: "This exceeds your weekly deposit limit. You can deposit 500 kr more this week."
+- assertVisible:
+    id: "wallet-balance"
+    text: "Balance: 100 kr"

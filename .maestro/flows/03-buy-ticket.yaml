@@ -1,0 +1,47 @@
+appId: com.saylikendole.luckylotto
+name: Lotto - buy a ticket with 7 numbers
+tags:
+  - smoke
+---
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: player@luckylotto.test
+- tapOn:
+    id: "nav-lotto"
+- tapOn:
+    id: "number-3"
+- assertVisible:
+    id: "number-3"
+    checked: true
+- tapOn:
+    id: "number-7"
+- tapOn:
+    id: "number-12"
+- tapOn:
+    id: "number-19"
+- tapOn:
+    id: "number-24"
+- tapOn:
+    id: "number-31"
+- tapOn:
+    id: "number-36"
+- assertVisible:
+    id: "lotto-selected-count"
+    text: "Selected: 7 / 7"
+- scrollUntilVisible:
+    element:
+      id: "lotto-buy"
+    direction: DOWN
+- tapOn:
+    id: "lotto-buy"
+- scrollUntilVisible:
+    element:
+      id: "ticket-id"
+    direction: UP
+- assertVisible:
+    id: "ticket-id"
+    text: "Ticket LL-0001 bought"
+- assertVisible:
+    id: "lotto-balance"
+    text: "Balance: 90 kr"

@@ -1,0 +1,39 @@
+appId: com.saylikendole.luckylotto
+name: Responsible gaming - taking a break logs out and blocks login
+tags:
+  - responsible-gaming
+---
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: player@luckylotto.test
+- tapOn:
+    id: "nav-responsible"
+- scrollUntilVisible:
+    element:
+      id: "break-start"
+    direction: DOWN
+- tapOn:
+    id: "break-start"
+- scrollUntilVisible:
+    element:
+      id: "break-confirm"
+    direction: DOWN
+- tapOn:
+    id: "break-confirm"
+- assertVisible:
+    id: "login-notice"
+    text: "You are on a break until .*"
+# Try to log in again in the same session (no app restart, so the break is remembered).
+- tapOn:
+    id: "login-email"
+- inputText: "player@luckylotto.test"
+- tapOn:
+    id: "login-password"
+- inputText: "Lucky123!"
+- hideKeyboard
+- tapOn:
+    id: "login-submit"
+- assertVisible:
+    id: "login-error"
+    text: "You are on a break until .*"

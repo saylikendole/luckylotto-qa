@@ -1,0 +1,15 @@
+appId: com.saylikendole.luckylotto
+name: Login - an adult player reaches the lobby
+tags:
+  - smoke
+---
+- runFlow:
+    file: ../subflows/login.yaml
+    env:
+      EMAIL: player@luckylotto.test
+- assertVisible:
+    id: "lobby-welcome"
+    text: "Welcome, Alex"
+- assertVisible:
+    id: "lobby-balance"
+    text: "Balance: 100 kr"
